@@ -1,6 +1,10 @@
 `default_nettype none
 
 module top (
+	input wire ce_in_a,
+	input wire ce_in_b,
+	input wire oce_in_a,
+	input wire oce_in_b,
 	input wire \pll.pll_FDLY ,
 	input wire \async_fifo.wr_bin[7]_DFF_D_Q ,
 	input wire \async_fifo.wr_bin[6]_DFF_D_Q ,
@@ -56,32 +60,31 @@ module top (
 	output wire \async_fifo.mem.0.0_DOB_13 ,
 	output wire \async_fifo.mem.0.0_DOB_14 ,
 	output wire \async_fifo.mem.0.0_DOB_15 ,
-	output wire \async_fifo.mem.0.0_DOB_16 ,
-	output wire \async_fifo.mem.0.0_DOB_17 ,
 	input wire \async_fifo.mem.0.0_ADA ,
     input wire \async_fifo.mem.0.0_ADA_1 ,
     input wire \async_fifo.mem.0.0_ADA_2 ,
     input wire \async_fifo.mem.0.0_ADA_3 ,
     input wire \async_fifo.mem.0.0_ADA_4 ,
-	input wire \din[0]_ALU_I1_I0 ,
-	input wire \async_fifo.data_enable ,
 	input wire \async_fifo.rd_clk ,
 	input wire \async_fifo.mem.0.0_WREA );
+
+	wire \async_fifo.mem.0.0_DOB_16 ;
+	wire \async_fifo.mem.0.0_DOB_17 ;
 	  DPX9B \async_fifo.mem.0.0  (
 		.ADA({ \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \async_fifo.wr_bin[7]_DFF_D_Q , \async_fifo.wr_bin[6]_DFF_D_Q , \async_fifo.mem.0.0_ADA , \async_fifo.mem.0.0_ADA_1 , \async_fifo.wr_bin[3]_DFF_D_Q , \async_fifo.mem.0.0_ADA_2 , \async_fifo.mem.0.0_ADA_3 , \async_fifo.mem.0.0_ADA_4 , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY  }),
 		.ADB({ \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \async_fifo.rd_bin[7] , \async_fifo.rd_bin[6] , \async_fifo.rd_bin[5] , \async_fifo.rd_bin[4] , \async_fifo.rd_bin[3] , \async_fifo.rd_bin[2] , \async_fifo.rd_bin[1] , \async_fifo.rd_bin[0] , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY  }),
 		.BLKSELA({ \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY  }),
 		.BLKSELB({ \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY  }),
-		.CEA(\din[0]_ALU_I1_I0 ),
-		.CEB(\async_fifo.data_enable ),
+		.CEA(ce_in_a ),
+		.CEB(ce_in_b),
 		.CLKA(\async_fifo.rd_clk ),
 		.CLKB(\async_fifo.rd_clk ),
 		.DIA({ \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , 1'hx, \async_fifo.mem.0.0_DIA , \async_fifo.mem.0.0_DIA_1 , \async_fifo.mem.0.0_DIA_2 , \async_fifo.mem.0.0_DIA_3 , \async_fifo.mem.0.0_DIA_4 , \async_fifo.mem.0.0_DIA_5 , \async_fifo.mem.0.0_DIA_6 , \async_fifo.mem.0.0_DIA_7  }),
 		.DIB({ \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , \pll.pll_FDLY , 9'hxxx }),
 		.DOA({ \async_fifo.mem.0.0_DOA , \async_fifo.mem.0.0_DOA_1 , \async_fifo.mem.0.0_DOA_2 , \async_fifo.mem.0.0_DOA_3 , \async_fifo.mem.0.0_DOA_4 , \async_fifo.mem.0.0_DOA_5 , \async_fifo.mem.0.0_DOA_6 , \async_fifo.mem.0.0_DOA_7 , \async_fifo.mem.0.0_DOA_8 , \async_fifo.mem.0.0_DOA_9 , \async_fifo.mem.0.0_DOA_10 , \async_fifo.mem.0.0_DOA_11 , \async_fifo.mem.0.0_DOA_12 , \async_fifo.mem.0.0_DOA_13 , \async_fifo.mem.0.0_DOA_14 , \async_fifo.mem.0.0_DOA_15 , \async_fifo.mem.0.0_DOA_16 , \async_fifo.mem.0.0_DOA_17  }),
 		.DOB({ \async_fifo.mem.0.0_DOB , \async_fifo.mem.0.0_DOB_1 , \async_fifo.mem.0.0_DOB_2 , \async_fifo.mem.0.0_DOB_3 , \async_fifo.mem.0.0_DOB_4 , \async_fifo.mem.0.0_DOB_5 , \async_fifo.mem.0.0_DOB_6 , \async_fifo.mem.0.0_DOB_7 , \async_fifo.mem.0.0_DOB_8 , \async_fifo.mem.0.0_DOB_9 , \async_fifo.mem.0.0_DOB_10 , \async_fifo.mem.0.0_DOB_11 , \async_fifo.mem.0.0_DOB_12 , \async_fifo.mem.0.0_DOB_13 , \async_fifo.mem.0.0_DOB_14 , \async_fifo.mem.0.0_DOB_15 , \async_fifo.mem.0.0_DOB_16 , \async_fifo.mem.0.0_DOB_17  }),
-		.OCEA(\din[0]_ALU_I1_I0 ),
-		.OCEB(\din[0]_ALU_I1_I0 ),
+		.OCEA(oce_in_a),
+		.OCEB(oce_in_b),
 		.RESETA(\pll.pll_FDLY ),
 		.RESETB(\pll.pll_FDLY ),
 		.WREA(\async_fifo.mem.0.0_WREA ),
